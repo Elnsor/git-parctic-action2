@@ -1,0 +1,35 @@
+name: deployment-1 
+on:
+    pull_request:
+        types: opened 
+        branches:
+            - main 
+            - 'feat/**'
+            - 'dev-*'
+    workflow_dispatch:
+    push:
+        branches:
+            - main 
+            - 'feat/**'
+            - 'dev-*'
+        paths-ignore:
+            - '.github/worflows/*'
+
+    
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+            - name: git code 
+              uses: actions/checkout@v6
+            - name: install-depn
+              run: npm ci
+            - name: Lint 
+              run: npm run lint
+            - name: run-test
+              run: npm run test 
+            - name: build-deploy 
+              run: npm run build 
+            - name: semulate-deployment
+              run: echo "deployment...."
+        
